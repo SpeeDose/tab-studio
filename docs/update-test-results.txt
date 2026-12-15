@@ -1,0 +1,9 @@
+TAB Studio 1.0.2 — version checks, local HTTP and notification state machine
+
+PASS Semantic versions: numeric ordering, current/older ignored, prerelease transition, malformed version rejected
+PASS GitHub payload: compatible Minecraft JAR required; drafts, prereleases, pending assets, malformed entries and unrelated URLs handled
+PASS Join notification once; 1000 ticks do not repeat or poll; new release while online; reconnect shows one notice again
+PASS Network worker is independent of render ticks; only one request in flight; no chat before world is ready
+PASS Real HTTP: 200, ETag/304, private/404 backoff, 429 Retry-After, rate-limit reset and no credentials
+PASS Offline/network failures are silent and back off
+ALL PASSED

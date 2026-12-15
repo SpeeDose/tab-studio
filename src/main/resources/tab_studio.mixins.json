@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.speedose.tabstudio.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "StudioNetworkMixin",
+    "StudioChatMixin",
+    "StudioClickMixin",
+    "StudioDispatchMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "com.speedose.tabstudio.compat.StudioMixinPlugin"
+}

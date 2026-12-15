@@ -1,0 +1,10 @@
+TAB Studio 1.0.2 — native Minecraft 1.21.11 client, local integrated server and simulated future releases
+
+PASS Independent runtime: MMH absent; MacroKeyBinds present; F10 binding, server scope and guide models
+PASS Actual F10 opens branded studio; standalone color editor accepts HEX and Done updates the palette
+PASS Independent animation packets and server ACK suppression; guide with live examples and connectivity advice renders
+PASS One-shot clear excluded from configuration and reset; late actual server reply after >7s hidden; unrelated manual reply visible
+PASS Real plugin RunCommand click outranks TAB through a server command limiter
+PASS Minigame suspension and Survival resume; saved styles and one-shot behavior use separate tab-studio.json
+PASS Actual chat: gold [TAB-Studio] prefix, newer version and clickable release link; 100 repeated ticks show one message, next online release shows one new message
+ALL PASSED

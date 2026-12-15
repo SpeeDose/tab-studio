@@ -1,0 +1,7 @@
+TAB Studio 1.0.2 + MMH survival.33 — native client, local integrated server
+
+PASS Both actual mods load; standalone entry point, F10, mixins and config writes yield to MMH
+PASS Actual F10 opens MMH menu and MMH TAB Studio; only MMH sends /tab, saved standalone playback is frozen and ACK hidden
+PASS Plugin click executes once through MMH; standalone config unchanged throughout coinstalled session
+PASS Standalone update message remains visible with MMH while MMH keeps TAB ownership
+ALL PASSED

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "tab_studio",
+  "version": "${version}",
+  "name": "TAB Studio",
+  "description": "Animated prefix and suffix studio for MasedWorld Survival. by SpeeDose.",
+  "authors": [
+    "SpeeDose"
+  ],
+  "license": "GPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.speedose.tabstudio.survival.StudioRuntime"
+    ]
+  },
+  "mixins": [
+    "tab_studio.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "contact": {
+    "homepage": "https://github.com/SpeeDose/tab-studio",
+    "sources": "https://github.com/SpeeDose/tab-studio",
+    "issues": "https://github.com/SpeeDose/tab-studio/issues"
+  }
+}

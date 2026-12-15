@@ -1,0 +1,11 @@
+if (project.hasProperty('studioWithMmh')) {
+    dependencies { modRuntimeOnly files(project.findProperty('mmhJar') ?: '../Murder-Mystery-Helper/build/libs/murdermysteryhelper-fabric-mc1.21.11-2.18.0-beta.5-survival.33.jar'); runtimeOnly 'org.luaj:luaj-jse:3.0.1' }
+}
+def macroJar = project.findProperty('macroKeyBindsJar') ?: (System.getenv('APPDATA') ? System.getenv('APPDATA') + '/.minecraft/mods/1.21.11-macrokeybinds-fabric-1.3.1.jar' : null)
+if (macroJar != null && file(macroJar).exists()) { dependencies { modRuntimeOnly files(macroJar) } }
+sourceSets { studioSmoke { compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output; runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output } }
+loom {
+ mods { tab_studio { sourceSet sourceSets.main }; studio_smoke { sourceSet sourceSets.studioSmoke } }
+ runs { studioSmoke { client(); source sourceSets.studioSmoke; runDir 'build/studio-smoke'; programArgs '--width','1100','--height','760' } }
+}
+tasks.named('runStudioSmoke').configure { doLast { def result=file('build/studio-smoke/studio-results.txt'); if(!result.exists() || !result.getText('UTF-8').trim().endsWith('ALL PASSED')) throw new GradleException('Standalone checks failed; see build/studio-smoke/studio-results.txt') } }

@@ -1,0 +1,11 @@
+.gradle/
+build/
+run/
+.idea/
+.vscode/
+*.iml
+*.log
+__pycache__/
+.env
+.env.*
+!.env.example
