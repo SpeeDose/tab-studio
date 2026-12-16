@@ -19,7 +19,18 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v5
       - name: Build and test update notifications
-        run: bash ./gradlew build --no-daemon
+        run: |
+          set +e
+          bash ./gradlew build --no-daemon 2>&1 | tee build-ci.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            details="$(tail -n 65 build-ci.log)"
+            details="${details//'%'/'%25'}"
+            details="${details//$'\n'/'%0A'}"
+            details="${details//$'\r'/'%0D'}"
+            printf '::error::%s\n' "$details"
+          fi
+          exit "$result"
       - uses: actions/upload-artifact@v6
         with:
           name: tab-studio-jars
